@@ -25,6 +25,13 @@ GitHub fetches README images through its `github-camo` proxy instead of the visi
    - `DISCORD_WEBHOOK_URL` (**Secret**, optional): a private Discord channel webhook URL for live pings.
 5. **Deploy the code:** Open **Edit code**, paste [`src/index.js`](./src/index.js), and click **Deploy**.
 
+## Optional: Discord Webhook Alerts
+
+1. In Discord, click **`+`** (**Add a Server**) → **Create My Own** → **For me and my friends**, and name it (for example, `Alerts`).
+2. Hover over `#general`, click the **gear icon** (**Edit Channel**), and open **Integrations → Webhooks → New Webhook**.
+3. Expand the new webhook, optionally rename it (for example, `GitHub Views`), and click **Copy Webhook URL**.
+4. In Cloudflare, open `profile-view-ping` → **Settings → Variables and Secrets → Add variable**, set **Key** to `DISCORD_WEBHOOK_URL`, check **Secret**, paste the webhook URL into **Value**, and deploy.
+
 ## Usage
 
 Add the pixel to your profile `README.md` (replace `<your-subdomain>` and adjust `tz` to any valid IANA timezone, such as `Asia/Kolkata`):
