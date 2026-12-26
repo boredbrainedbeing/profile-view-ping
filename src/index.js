@@ -1,7 +1,9 @@
 const SVG_PIXEL = `<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>`;
 
 function csvCell(value) {
-  return `"${String(value ?? "").replaceAll('"', '""')}"`;
+  let s = String(value ?? "");
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  return `"${s.replaceAll('"', '""')}"`;
 }
 
 export default {
@@ -100,6 +102,7 @@ export default {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               content: `${event} | ${label} | ${dayOfWeek} ${viewDate} ${viewTime} (${tz}) | ${source}`,
+              allowed_mentions: { parse: [] },
             }),
           })
         );
