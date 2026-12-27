@@ -1,4 +1,4 @@
-# profile-view-ping
+# Profile View Ping
 ![](https://profile-view-ping.anu723jain.workers.dev/pixel.svg?label=REPO-profile-view-ping&tz=Asia/Kolkata)
 Self-hosted `1x1` invisible SVG tracking pixel for GitHub profile READMEs. Runs on the free tier of Cloudflare Workers + D1 SQLite, logs anonymous timestamps for CSV export, and optionally sends instant Discord webhook alerts.
 
